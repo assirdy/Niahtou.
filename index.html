@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11111b">
+  <meta name="description" content="Niahtou_ — discute anonymement, sans compte.">
+  <title>Niahtou_ — Discussion anonyme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Niahtou accueil"><span class="brand-mark">N</span><span>Niahtou<span class="brand-underscore">_</span></span></a>
+    <span class="top-note"><i class="live-dot"></i> Discussions anonymes</span>
+  </header>
+
+  <main class="shell">
+    <section id="welcome" class="welcome panel">
+      <div class="eyebrow"><span class="sparkle">✦</span> UN ESPACE POUR SE RENCONTRER AUTREMENT</div>
+      <h1>Une conversation.<br><span>Deux inconnus.</span><br>Une belle surprise.</h1>
+      <p class="intro">Fais connaissance librement. Pas de compte, pas de profil public : juste une discussion spontanée.</p>
+
+      <div class="setup-card">
+        <div class="field">
+          <label>Je suis</label>
+          <div class="choice-row" id="genderChoices">
+            <button class="choice selected" type="button" data-value="homme"><span class="choice-icon">♂</span> Homme</button>
+            <button class="choice" type="button" data-value="femme"><span class="choice-icon">♀</span> Femme</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Je souhaite discuter avec</label>
+          <div class="choice-row" id="preferenceChoices">
+            <button class="choice" type="button" data-value="homme"><span class="choice-icon">♂</span> Un homme</button>
+            <button class="choice selected" type="button" data-value="femme"><span class="choice-icon">♀</span> Une femme</button>
+          </div>
+        </div>
+        <label class="age-check"><input id="ageConfirmed" type="checkbox"><span class="custom-check"></span><span>Je confirme avoir <strong>19 ans ou plus</strong> et accepter les règles de respect.</span></label>
+        <p class="age-hint">L'accès est réservé aux adultes de 19 ans et plus. Cette case est une déclaration d'âge, pas une vérification d'identité.</p>
+        <button id="startBtn" class="primary-btn" type="button">Commencer à discuter <span>↗</span></button>
+        <p id="startError" class="error" role="alert"></p>
+      </div>
+      <div class="trust-row"><span>✦ Sans inscription</span><span>✦ Messages privés</span><span>✦ Tu peux partir à tout moment</span></div>
+    </section>
+
+    <section id="chat" class="chat-panel panel hidden">
+      <div class="chat-header">
+        <div><div class="eyebrow">ESPACE DE DISCUSSION</div><h2>Ta conversation</h2></div>
+        <div class="anon-chip"><span class="live-dot"></span><span id="partnerName">Recherche…</span></div>
+      </div>
+      <div id="chatState" class="chat-state"><span class="loader"></span><span id="statusText">Recherche d'une personne disponible…</span></div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <form id="messageForm" class="composer hidden">
+        <input id="messageInput" maxlength="1000" autocomplete="off" placeholder="Écris ton message…" aria-label="Ton message">
+        <button class="send-btn" type="submit" aria-label="Envoyer">➤</button>
+      </form>
+      <div class="chat-actions">
+        <button id="nextBtn" class="secondary-btn" type="button">↻ Suivant</button>
+        <button id="reportBtn" class="text-btn" type="button">Signaler</button>
+        <button id="leaveBtn" class="text-btn leave" type="button">Quitter</button>
+      </div>
+      <p class="privacy-note">Ne partage pas d'informations personnelles, de coordonnées bancaires ou de contenu intime. Signale tout comportement inapproprié.</p>
+    </section>
+
+    <footer><span>© <span id="year"></span> Niahtou_</span><span>Respect · Discrétion · Bienveillance</span></footer>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
