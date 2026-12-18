@@ -12,7 +12,12 @@ const io = new Server(server, {
 });
 
 app.use(helmet({ contentSecurityPolicy: false }));
-app.use(express.static("public"));
+const path = require("path");
+const sendFile = name => (_req, res) =>
+  res.sendFile(path.join(__dirname, name));
+app.get("/", sendFile("index.html"));
+app.get("/app.js", sendFile("app.js"));
+app.get("/style.css", sendFile("style.css"));
 app.get("/health", (_req, res) => res.json({ ok: true }));
 
 // MVP: sessions et files d'attente conservées uniquement en mémoire.
