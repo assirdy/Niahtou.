@@ -120,3 +120,13 @@ socket.on("disconnect", () => {
     setStatus("Connexion interrompue. Actualise la page pour réessayer.", false);
   }
 });
+
+(function addRulesLink() {
+  const link = document.createElement("a");
+  link.href = "/regles";
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = "Règles d'utilisation";
+  link.style.cssText = "display:block;text-align:center;padding:16px;font-size:13px;color:#a78bfa;opacity:.85";
+  document.body.appendChild(link);
+})();
